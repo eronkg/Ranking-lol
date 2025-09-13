@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ranking Amigos LoL</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');
+  body, html {
+    margin: 0; padding: 0; height: 100%;
+    font-family: 'Roboto', sans-serif;
+    color: white;
+    background: url('1000064634.jpeg') no-repeat center center fixed;
+    background-size: cover;
+    position: relative;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.75);
+    z-index: 0;
+    top: 0; left: 0;
+  }
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 50px auto;
+    background: rgba(20,20,20,0.85);
+    border-radius: 10px;
+    padding: 20px;
+    overflow-x: auto;
+  }
+  h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 700;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    min-width: 800px;
+  }
+  th, td {
+    padding: 10px;
+    border-bottom: 1px solid #444;
+    vertical-align: middle;
+  }
+  th {
+    font-size: 1.1em;
+    border-bottom: 2px solid #666;
+  }
+  .elo {
+    font-weight: 700;
+  }
+  .history {
+    display: flex;
+    gap: 4px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  .match {
+    width: 32px;
+    height: 32px;
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: default;
+    flex: 0 0 auto;
+  }
+  .match img {
+    width: 100%;
+    display: block;
+    border-radius: 4px;
+  }
+  .match.win {
+    background-color: rgba(0, 128, 0, 0.4);
+  }
+  .match.lose {
+    background-color: rgba(255, 0, 0, 0.4);
+  }
+  .tooltip {
+    visibility: hidden;
+    width: 60px;
+    background-color: #222;
+    color: #fff;
+    text-align: center;
+    border-radius: 4px;
+    padding: 4px;
+    position: absolute;
+    z-index: 2;
+    bottom: 110%;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-size: 0.75em;
+    pointer-events: none;
+  }
+  .match:hover .tooltip {
+    visibility: visible;
+    opacity: 1;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Ranking Amigos - League of Legends</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>Elo e PDL</th>
+        <th>Últimas 10 partidas</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>macacuuu#br1</td><td class="elo">Ouro 3 - 54 PDL</td><td class="history">
+        <div class="match win"><img src="https://ddragon.leagueoflegends.com/cdn/13.9.1/img/champion/Ahri.png" alt="Ahri" /><div class="tooltip">8/2/5</div></div>
+        <div class="match lose"><img src="https://ddragon.leagueoflegends.com/cdn/13.9.1/img/champion/Zed.png" alt="Zed" /><div class="tooltip">3/6/4</div></div>
+        <div class="match win"><img src="https://ddragon.leagueoflegends.com/cdn/13.9.1/img/champion/LeeSin.png" alt="Lee Sin" /><div class="tooltip">7/1/8</div></div>
+      </td></tr>
+      <tr><td>lordinho#9281</td><td class="elo">Prata 4 - 3 PDL</td><td class="history">
+        <div class="match lose"><img src="https://ddragon.leagueoflegends.com/cdn/13.9.1/img/champion/Jinx.png" alt="Jinx" /><div class="tooltip">1/7/2</div></div>
+        <div class="match win"><img src="https://ddragon.leagueoflegends.com/cdn/13.9.1/img/champion/Sona.png" alt="Sona" /><div class="tooltip">4/1/10</div></div>
+      </td></tr>
+      <tr><td>LypeCoutinho#914</td><td class="elo">Platina 2 - 21 PDL</td><td class="history">
+        <div class="match win"><img src="https://ddragon.leagueoflegends.com/cdn/13.9.1/img/champion/Lux.png" alt="Lux" /><div class="tooltip">10/3/6</div></div>
+        <div class="match lose"><img src="https://ddragon.leagueoflegends.com/cdn/13.9.1/img/champion/Garen.png" alt="Garen" /><div class="tooltip">2/5/1</div></div>
+      </td></tr>
+      <tr><td>neskv#br1</td><td class="elo">Diamante 4 - 80 PDL</td><td class="history">
+        <div class="match win"><img src="https://ddragon.leagueoflegends.com/cdn/13.9.1/img/champion/Yasuo.png" alt="Yasuo" /><div class="tooltip">15/4/7</div></div>
+        <div class="match lose"><img src="https://ddragon.leagueoflegends.com/cdn/13.9.1/img/champion/Aatrox.png" alt="Aatrox" /><div class="tooltip">6/9/5</div></div>
+      </td></tr>
+      <tr><td>omarcoosx#6999</td><td class="elo">Prata 1 - 50 PDL</td><td class="history">
+        <div class="match win"><img src="https://ddragon.leagueoflegends.com/cdn/13.9.1/img/champion/Morgana.png" alt="Morgana" /><div class="tooltip">5/0/12</div></div>
+        <div class="match lose"><img src="https://ddragon.leagueoflegends.com/cdn/13.9.1/img/champion/Teemo.png" alt="Teemo" /><div class="tooltip">1/8/2</div></div>
+      </td></tr>
+      <tr><td>Skavell#PDN</td><td class="elo">Ouro 1 - 75 PDL</td><td class="history">
+        <div class="match win"><img src="https://ddragon.leagueoflegends.com/cdn/13.9.1/img/champion/Thresh.png" alt="Thresh" /><div class="tooltip">3/2/14</div></div>
+        <div class="match lose"><img src="https://ddragon.leagueoflegends.com/cdn/13.9.1/img/champion/Veigar.png" alt="Veigar" /><div class="tooltip">0/9/3</div></div>
+      </td></tr>
+      <tr><td>Tiiagueira#br1</td><td class="elo">Bronze 2 - 15 PDL</td><td class="history">
+        <div class="match win"><img src="https://ddragon.leagueoflegends.com/cdn/13.9.1/img/champion/Annie.png" alt="Annie" /><div class="tooltip">7/3/9</div></div>
+        <div class="match lose"><img src="https://ddragon.leagueoflegends.com/cdn/13.9.1/img/champion/Draven.png" alt="Draven" /><div class="tooltip">1/7/2</div></div>
+      </td></tr>
+      <tr><td>TolluX#br1</td><td class="elo">Prata 2 - 40 PDL</td><td class="history">
+        <div class="match lose"><img src="https://ddragon.leagueoflegends.com/cdn/13.9.1/img/champion/Karma.png" alt="Karma" /><div class="tooltip">2/6/3</div></div>
+        <div class="match win"><img src="https://ddragon.leagueoflegends.com/cdn/13.9.1/img/champion/Poppy.png" alt="Poppy" /><div class="tooltip">6/2/5</div></div>
+      </td></tr>
+      <tr><td>zKawarimi#br1</td><td class="elo">Ouro 4 - 29 PDL</td><td class="history">
+        <div class="match win"><img src="https://ddragon.leagueoflegends.com/cdn/13.9.1/img/champion/Talon.png" alt="Talon" /><div class="tooltip">12/3/8</div></div>
+        <div class="match lose"><img src="https://ddragon.leagueoflegends.com/cdn/13.9.1/img/champion/Ezreal.png" alt="Ezreal" /><div class="tooltip">5/9/1</div></div>
+      </td></tr>
+      <tr><td>LeeDJuliet#0002</td><td class="elo">Platina 3 - 68 PDL</td><td class="history">
+        <div class="match win"><img src="https://ddragon.leagueoflegends.com/cdn/13.9.1/img/champion/Seraphine.png" alt="Seraphine" /><div class="tooltip">9/4/11</div></div>
+        <div class="match lose"><img src="https://ddragon.leagueoflegends.com/cdn/13.9.1/img/champion/Swain.png" alt="Swain" /><div class="tooltip">2/6/5</div></div>
+      </td></tr>
+      <tr><td>mens#mebs</td><td class="elo">Bronze 1 - 10 PDL</td><td class="history">
+        <div class="match lose"><img src="https://ddragon.leagueoflegends.com/cdn/13.9.1/img/champion/DrMundo.png" alt="DrMundo" /><div class="tooltip">3/9/3</div></div>
+        <div class="match win"><img src="https://ddragon.leagueoflegends.com/cdn/13.9.1/img/champion/Nami.png" alt="Nami" /><div class="tooltip">4/1/10</div></div>
+      </td></tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>
